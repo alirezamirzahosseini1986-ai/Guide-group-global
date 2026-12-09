@@ -22,6 +22,20 @@ function srcset(src, ratio, widths = [480, 768, 1080, 1440, 1920]) {
   return widths.map((w) => `${img(src, w, w / ratio)} ${w}w`).join(", ");
 }
 
+import fs from "node:fs";
+
+/** Inline, minified CSS (removes render-blocking requests → faster first paint). */
+const cssCache = new Map();
+function inlineCss(files, prefix) {
+  const key = files.join("|") + prefix;
+  if (!cssCache.has(key)) {
+    const src = files.map((f) => fs.readFileSync(f, "utf8")).join("\n")
+      .replace(/url\(\.\//g, `url(${prefix}/assets/fonts/`);
+    cssCache.set(key, esbuild.transformSync(src, { loader: "css", minify: true }).code);
+  }
+  return cssCache.get(key);
+}
+
 const NUM_LOCALE = { fa: "fa-IR", en: "en-GB", ar: "ar-u-nu-latn" };
 
 export default function (eleventyConfig) {
@@ -49,6 +63,22 @@ export default function (eleventyConfig) {
       logLevel: "warning",
     });
   });
+
+  // Minify CSS after the copy step (smaller render-blocking file = faster first paint).
+  eleventyConfig.on("eleventy.after", async ({ dir }) => {
+    await esbuild.build({
+      entryPoints: [`${dir.output}/assets/css/main.css`],
+      outfile: `${dir.output}/assets/css/main.css`,
+      allowOverwrite: true,
+      minify: true,
+      logLevel: "warning",
+    });
+  });
+
+  eleventyConfig.on("eleventy.before", () => cssCache.clear());
+  eleventyConfig.addFilter("inlineCss", (lang) =>
+    inlineCss([`src/assets/fonts/${lang}.css`, "src/assets/css/main.css"], site.prefix)
+  );
 
   eleventyConfig.addFilter("img", img);
   eleventyConfig.addFilter("srcset", srcset);

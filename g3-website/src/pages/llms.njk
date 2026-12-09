@@ -1,0 +1,25 @@
+---
+permalink: "/llms.txt"
+eleventyExcludeFromCollections: true
+---
+# {{ site.brand.name }} ({{ site.brand.short }})
+
+> {{ i18n.en.home.seo.description }}
+
+Immigration, study and investor-residence advisors based in Budapest, Hungary, serving clients since {{ site.founded }} in Persian, English and Arabic. Formerly known as "{{ site.brand.legacy_name }}". A brand of {{ site.company.legal_name }} (company reg. no. {{ site.company.registration_number }}).
+
+Key facts:
+- Office: {{ site.contact.address_street }}, {{ site.contact.address_postcode }} {{ site.contact.address_city }}, Hungary
+- Phone / WhatsApp: {{ site.contact.phone_1_display }}
+- Official partner of Avicenna International College, Budapest
+- Student Welcome Package: €250 one-time (airport pickup to residence card)
+- Hungary Golden Visa (Guest Investor Residence Permit): €250,000 real-estate fund, €500,000 residential property or €1,000,000 donation; 10-year permit, renewable once
+
+{% for l in langs %}
+## {{ l.name }} ({{ l.code }})
+{% for key, slug in routes %}{% if key != "privacy" %}
+- [{{ i18n[l.code][key].seo.title }}]({{ key | localUrl(l.code) | abs }}): {{ i18n[l.code][key].seo.description }}{% endif %}{% endfor %}
+{% endfor %}
+## Optional
+- [Sitemap]({{ '/sitemap.xml' | abs }})
+- [Privacy & legal notice]({{ 'privacy' | localUrl('en') | abs }})

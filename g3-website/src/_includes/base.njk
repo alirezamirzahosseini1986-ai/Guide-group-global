@@ -48,12 +48,12 @@
 
   <link rel="preconnect" href="https://static.wixstatic.com">
   <link rel="preload" href="/assets/fonts/{{ lang.font }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/fonts/{{ L }}.css">
+
   {%- if preloadImage %}
   {%- set pr = preloadRatio or 1.51 %}
   <link rel="preload" as="image" href="{{ preloadImage | img(1920, (1920 / pr) | round) }}" imagesrcset="{{ preloadImage | srcset(pr) }}" imagesizes="100vw" fetchpriority="high">
   {%- endif %}
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>{{ L | inlineCss | safe }}</style>
   <script type="module" src="/assets/js/main.js"></script>
   <script type="application/ld+json">{{ pageKey | schema({ lang: lang, i18n: i18n, site: site }) | safe }}</script>
 </head>
@@ -61,7 +61,7 @@
   <a class="skip-link" href="#main">{{ ui.skip_link }}</a>
 
   <header class="site-header" data-header>
-    <a class="brand" href="{{ 'home' | localUrl(L) }}" aria-label="{{ site.brand.name }} — {{ ui.nav.home }}">
+    <a class="brand" href="{{ 'home' | localUrl(L) }}">
       {%- if site.brand.logo %}
       <img class="brand-logo" src="{{ site.brand.logo }}" alt="{{ site.brand.logo_alt }}" width="160" height="48">
       {%- else %}
@@ -124,7 +124,7 @@
     </div>
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="{{ 'home' | localUrl(L) }}" aria-label="{{ site.brand.name }}">
+        <a class="brand" href="{{ 'home' | localUrl(L) }}">
           {% set markId = "f" %}{% include "partials/mark.njk" %}
           <span class="brand-word" lang="en" dir="ltr">Guide Group <em>Global</em></span>
         </a>

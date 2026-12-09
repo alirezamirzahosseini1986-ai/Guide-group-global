@@ -14,6 +14,7 @@ const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
 gsap.registerPlugin(ScrollTrigger);
+const idle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 200));
 
 /* ---------- Smooth scroll ---------- */
 let lenis = null;
@@ -89,8 +90,9 @@ try { localStorage.setItem("lang", LANG); } catch {}
 /* ---------- Word split (keeps Persian/Arabic letters joined: split by word only) ---------- */
 function splitWords(el) {
   const words = el.textContent.trim().split(/\s+/);
-  el.setAttribute("aria-label", el.textContent.trim());
-  el.innerHTML = words.map((w) => `<span class="w" aria-hidden="true"><span class="wi">${w}</span></span>`).join(" ");
+  const text = el.textContent.trim();
+  el.innerHTML = `<span class="sr-only">${text.replace(/</g, "&lt;")}</span>` +
+    words.map((w) => `<span class="w" aria-hidden="true"><span class="wi">${w}</span></span>`).join(" ");
   return $$(".wi", el);
 }
 
@@ -98,11 +100,7 @@ function splitWords(el) {
 const hero = $("[data-hero]");
 if (hero) {
   const layers = $$("[data-depth]", hero);
-  const lines = $$(".hero-line", hero);
-  const fades = $$("[data-hero-fade]", hero);
   if (!reduced) {
-    lines.length && gsap.fromTo(lines, { yPercent: 110, rotateX: -50, opacity: 0 }, { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.4, ease: "expo.out", stagger: 0.12, delay: 0.15 });
-    fades.length && gsap.fromTo(fades, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "power3.out", stagger: 0.1, delay: 0.55 });
     const heroImg = $(".hero-media img, .hero-media video", hero);
     heroImg && gsap.fromTo(heroImg, { scale: 1.25 }, { scale: 1.06, duration: 2.6, ease: "expo.out" });
 
@@ -122,7 +120,7 @@ if (hero) {
         });
       });
     }
-    initDust($(".hero-dust", hero));
+    idle(() => initDust($(".hero-dust", hero)));
   }
 }
 
@@ -161,11 +159,12 @@ function initDust(canvas) {
   requestAnimationFrame(tick);
 }
 
-/* ---------- Reveal on scroll ---------- */
-if (!reduced) {
+/* ---------- Reveal on scroll (set up when the browser is idle) ---------- */
+if (!reduced) idle(setupScrollMotion);
+function setupScrollMotion() {
   $$("[data-split]").forEach((el) => {
     const words = splitWords(el);
-    gsap.fromTo(words, { opacity: 0.12 }, {
+    gsap.fromTo(words, { opacity: 0.6 }, {
       opacity: 1, ease: "none", stagger: 0.08,
       scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 45%", scrub: true },
     });
@@ -217,6 +216,7 @@ if (!reduced) {
       scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
     })
   );
+  ScrollTrigger.refresh();
 }
 
 /* ---------- Flip residence card (click / keyboard) ---------- */

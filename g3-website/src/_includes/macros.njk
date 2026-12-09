@@ -48,7 +48,7 @@
 {# Golden residence card (CSS 3D, flips on click) #}
 {% macro residenceCard(s, site) %}
 <div class="rp-scene" data-card3d>
-  <button class="rp-card" type="button" data-flip aria-pressed="false" aria-label="{{ s.card_title }} — {{ s.card_subtitle }}">
+  <button class="rp-card" type="button" data-flip aria-pressed="false">
     <span class="rp-inner">
       <span class="rp-face rp-front" dir="ltr" lang="en">
         <span class="rp-holo" aria-hidden="true"></span>
@@ -92,4 +92,20 @@
   <h2 class="display-lg" id="{{ id }}" data-reveal="1">{{ title }}</h2>
   {% if text %}<p class="lead" data-reveal="2">{{ text }}</p>{% endif %}
 </header>
+{% endmacro %}
+
+{% macro faqBlock(faq, id) %}
+<section class="section" aria-labelledby="{{ id }}">
+  <div class="container narrow">
+    <header class="section-head"><h2 class="display-lg" id="{{ id }}" data-reveal>{{ faq.title }}</h2></header>
+    <div class="faq">
+      {%- for f in faq.items %}
+      <details class="faq-item" data-reveal="{{ loop.index0 }}"{% if loop.first %} open{% endif %}>
+        <summary><h3>{{ f.q }}</h3><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>{{ f.a }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
 {% endmacro %}

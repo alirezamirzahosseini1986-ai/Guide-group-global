@@ -47,10 +47,10 @@
 /* Arabic */
 :root:lang(ar) {
   --f-body: "IBM Plex Sans Arabic", Tahoma, sans-serif;
-  --f-display: "Noto Kufi Arabic", Tahoma, sans-serif;
+  --f-display: "IBM Plex Sans Arabic", Tahoma, sans-serif;
   --lh-body: 1.95;
   --lh-head: 1.45;
-  --display-weight: 400;
+  --display-weight: 300;
   --track-eyebrow: 0;
 }
 
@@ -530,6 +530,26 @@ bdi { unicode-bidi: isolate; }
 .golden-hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
 .golden-hero-card { display: grid; place-items: center; }
 
+/* Partner + welcome package */
+.partner-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+.partner-copy { display: grid; gap: 20px; justify-items: start; }
+.partner-copy .eyebrow { margin: 0; }
+.partner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.partner-points { display: grid; gap: 12px; padding: clamp(24px, 3vw, 36px); border-radius: var(--radius); border: 1px solid rgba(217, 181, 110, 0.35); background: linear-gradient(160deg, rgba(217, 181, 110, 0.1), var(--bg-2)); transform-style: preserve-3d; }
+.partner-points li { display: flex; gap: 14px; align-items: baseline; font-size: 1.05rem; }
+.check { color: var(--gold); }
+.welcome-card { padding: clamp(26px, 4vw, 56px); border-radius: var(--radius); background: linear-gradient(160deg, var(--bg-3), var(--bg-2)); border: 1px solid var(--line); display: grid; gap: 28px; justify-items: start; }
+.welcome-head { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.welcome-head .eyebrow { margin-block-end: 14px; }
+.welcome-price { display: grid; text-align: end; font-family: var(--f-display); font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.welcome-price span { font-family: var(--f-body); font-size: 0.85rem; color: var(--muted); -webkit-text-fill-color: var(--muted); margin-block-start: 8px; }
+.welcome-list { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+.welcome-list li { display: flex; gap: 12px; align-items: baseline; padding: 18px 20px; background: var(--bg-2); }
+.welcome-n { color: var(--gold); font-size: 0.8rem; }
+.welcome-note { font-size: 0.9rem; }
+@media (max-width: 900px) { .partner-grid { grid-template-columns: 1fr; } .welcome-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .welcome-list { grid-template-columns: 1fr; } .welcome-price { text-align: start; } }
+
 /* Form */
 .consult-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(30px, 5vw, 70px); align-items: start; }
 .form { display: grid; gap: 22px; padding: clamp(26px, 4vw, 52px); border-radius: var(--radius); background: linear-gradient(160deg, var(--bg-3), var(--bg-2)); border: 1px solid var(--line); }
@@ -627,15 +647,19 @@ a.contact-card:hover { border-color: var(--gold); }
 .chooser-fa { font-family: "Vazirmatn", sans-serif; }
 .chooser-en { font-family: "Cormorant Garamond", serif; }
 .chooser-en .chooser-name { font-size: 2rem; }
-.chooser-ar { font-family: "Noto Kufi Arabic", sans-serif; }
+.chooser-ar { font-family: "IBM Plex Sans Arabic", sans-serif; }
 .chooser-foot { margin-block-start: 30px; font-family: var(--f-brand); letter-spacing: 0.3em; font-size: 0.75rem; color: var(--muted); }
 .nf-code { font-family: var(--f-brand); font-size: clamp(5rem, 18vw, 10rem); line-height: 1; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Reveal initial states (only with JS + motion allowed) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js:not(.no-anim) [data-reveal],
-  .js:not(.no-anim) [data-hero-fade],
-  .js:not(.no-anim) .hero-line { opacity: 0; }
+  .js:not(.no-anim) [data-reveal] { opacity: 0; }
+  /* Hero text is visible from the first paint (fast LCP); it only slides in. */
+  .hero-line { animation: heroLine 1.4s var(--ease) both; }
+  .hero-line-wrap + .hero-line-wrap .hero-line { animation-delay: 0.12s; }
+  [data-hero-fade] { animation: heroFade 1.2s var(--ease) both; }
+  @keyframes heroLine { from { transform: translateY(45%) rotateX(-35deg); } }
+  @keyframes heroFade { from { transform: translateY(18px); } }
 }
 
 /* ---------- Responsive ---------- */
@@ -664,7 +688,7 @@ a.contact-card:hover { border-color: var(--gold); }
 }
 @media (max-width: 640px) {
   .header-cta { display: none; }
-  .brand-word { display: none; }
+  .site-header .brand-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .adv-grid, .values-grid, .timeline, .footer-grid, .field-row, .choices { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
   .spec { grid-template-columns: 1fr; gap: 4px; }

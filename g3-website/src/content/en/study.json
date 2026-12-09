@@ -31,6 +31,38 @@
     "video": "https://video.wixstatic.com/video/71e9a2_53e271c6be1d4601aae29ff8ffc4afb2/720p/mp4/file.mp4",
     "poster": "https://static.wixstatic.com/media/71e9a2_53e271c6be1d4601aae29ff8ffc4afb2f002.jpg"
   },
+  "partner": {
+    "kicker": "Our official partner",
+    "title": "Avicenna International College, Budapest",
+    "text": "Guide Group Global is an official partner of Avicenna International College in Budapest. Through this contracted partnership, our students' applications are handled directly with the college, from choosing a programme and submitting documents to final enrolment and the paperwork needed for a student residence permit.",
+    "points": [
+      "Official, contracted partnership with the college",
+      "Admission and enrolment handled directly",
+      "English-taught programmes in Budapest",
+      "Full support through to your student residence permit"
+    ],
+    "cta": "Apply to Avicenna with us",
+    "url": "https://avicenna.hu"
+  },
+  "welcome": {
+    "kicker": "Student Welcome Package",
+    "title": "From the airport to your residence card, we're with you",
+    "price": "€250",
+    "price_note": "one-time service fee",
+    "items": [
+      "Airport pickup",
+      "Hotel booking and escort to your hotel",
+      "Help buying a SIM card",
+      "Accompaniment at university or college enrolment",
+      "Orientation on the city and life in Budapest",
+      "Help finding rental housing",
+      "Residence-permit paperwork",
+      "Accompaniment to the immigration office for your card",
+      "Help opening a bank account"
+    ],
+    "note": "Taxi and transport, SIM card and hotel costs are paid by the student.",
+    "cta": "Book the Welcome Package"
+  },
   "future": {
     "title": "A bright future through study in Hungary",
     "text_1": "Choosing Hungary as a study destination begins a path that leads to progress and success. With high-quality education and a respected bilingual diploma, students can reach leading universities worldwide and pursue career opportunities in Europe, the US and other advanced economies.",
@@ -59,6 +91,31 @@
         "abbr": "ELTE",
         "name": "Eötvös Loránd University",
         "text": "One of the oldest and most respected universities in Central Europe, known for the humanities and natural sciences and home to outstanding teaching and research."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Study in Hungary: frequently asked questions",
+    "items": [
+      {
+        "q": "Do I need a language certificate to study in Hungary?",
+        "a": "For many study routes, from grade 9 to university, you can start without submitting a language certificate. Requirements differ by school and university, and our advisors check them for you before you apply."
+      },
+      {
+        "q": "Can students get a residence permit in Hungary?",
+        "a": "Yes. Once admitted to a Hungarian institution, students apply for a residence permit for study purposes. Our team prepares the documents and stays with you until your residence card is issued."
+      },
+      {
+        "q": "What is Guide Group Global's partnership with Avicenna College?",
+        "a": "We are an official, contracted partner of Avicenna International College in Budapest and handle our students' admission and enrolment directly with the college."
+      },
+      {
+        "q": "What does the Student Welcome Package include?",
+        "a": "For a one-time fee of €250: airport pickup, hotel booking, help buying a SIM card, enrolment accompaniment, city orientation, help finding housing, residence-permit paperwork, accompaniment to the immigration office and help opening a bank account. Transport, SIM and hotel costs are paid by the student."
+      },
+      {
+        "q": "Which Hungarian universities do you recommend?",
+        "a": "Depending on your field and situation, options include our partner Avicenna College and Semmelweis, BME, ELTE and Corvinus universities in Budapest. The final choice follows a review of your case."
       }
     ]
   }

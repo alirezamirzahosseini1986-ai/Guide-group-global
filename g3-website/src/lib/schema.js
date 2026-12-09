@@ -93,7 +93,7 @@ export function buildSchema({ pageKey, lang, i18n, site }) {
     });
   }
 
-  if (pageKey === "golden" && d.faq?.items?.length) {
+  if (d.faq?.items?.length) {
     graph.push({
       "@type": "FAQPage",
       "@id": `${pageUrl}#faq`,
@@ -103,6 +103,28 @@ export function buildSchema({ pageKey, lang, i18n, site }) {
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
+    });
+  }
+
+  if (pageKey === "study" && d.welcome) {
+    graph.push({
+      "@type": "Service",
+      "@id": `${pageUrl}#welcome-package`,
+      name: d.welcome.kicker,
+      description: d.welcome.items.join(" · "),
+      provider: { "@id": orgId },
+      areaServed: { "@type": "City", name: "Budapest" },
+      inLanguage: L,
+      offers: { "@type": "Offer", price: "250", priceCurrency: "EUR", url: pageUrl },
+    });
+  }
+  if (pageKey === "study" && d.partner) {
+    graph.push({
+      "@type": "CollegeOrUniversity",
+      "@id": "https://avicenna.hu/#org",
+      name: "Avicenna International College",
+      url: d.partner.url,
+      address: { "@type": "PostalAddress", addressLocality: "Budapest", addressCountry: "HU" },
     });
   }
 

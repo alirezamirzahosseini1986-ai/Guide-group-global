@@ -42,6 +42,46 @@ eleventyComputed:
   </div>
 </section>
 
+<section class="section partner" aria-labelledby="partner-title">
+  <div class="container partner-grid">
+    <div class="partner-copy">
+      <p class="eyebrow" data-reveal>{{ d.partner.kicker }}</p>
+      <h2 class="display-md" id="partner-title" data-reveal="1">{{ d.partner.title }}</h2>
+      <p class="body-lg" data-reveal="2">{{ d.partner.text }}</p>
+      <div class="partner-actions" data-reveal="3">
+        <a class="btn btn-gold" href="{{ 'consult' | localUrl(L) }}">{{ d.partner.cta }} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="{{ d.partner.url }}" rel="noopener" target="_blank" lang="en" dir="ltr">avicenna.hu</a>
+      </div>
+    </div>
+    <ul class="partner-points" data-tilt="5">
+      {%- for p in d.partner.points %}
+      <li data-reveal="{{ loop.index0 }}"><span class="check" aria-hidden="true">✦</span>{{ p }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section welcome" aria-labelledby="welcome-title">
+  <div class="container">
+    <div class="welcome-card">
+      <div class="welcome-head">
+        <div>
+          <p class="eyebrow" data-reveal>{{ d.welcome.kicker }}</p>
+          <h2 class="display-md" id="welcome-title" data-reveal="1">{{ d.welcome.title }}</h2>
+        </div>
+        <p class="welcome-price" data-reveal="2"><bdi>{{ d.welcome.price }}</bdi><span>{{ d.welcome.price_note }}</span></p>
+      </div>
+      <ol class="welcome-list">
+        {%- for it in d.welcome["items"] %}
+        <li data-reveal="{{ loop.index0 % 3 }}"><span class="welcome-n" aria-hidden="true">{{ loop.index | pad2(L) }}</span>{{ it }}</li>
+        {%- endfor %}
+      </ol>
+      <p class="muted welcome-note">{{ d.welcome.note }}</p>
+      <a class="btn btn-gold" href="{{ 'consult' | localUrl(L) }}">{{ d.welcome.cta }} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="uni-title">
   <div class="container">
     {{ m.sectionHead("", d.universities.title, d.universities.text, "uni-title") }}
@@ -64,5 +104,7 @@ eleventyComputed:
     <p class="body-lg center" data-reveal>{{ d.future.text_2 }}</p>
   </div>
 </section>
+
+{{ m.faqBlock(d.faq, "study-faq") }}
 
 {{ m.ctaBand(ui, L, site) }}

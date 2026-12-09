@@ -20,12 +20,11 @@ function faces(pkg, files) {
 const vazir = faces("@fontsource-variable/vazirmatn", ["wght.css"]);
 const inter = faces("@fontsource-variable/inter", ["wght.css"]);
 const corm = faces("@fontsource/cormorant-garamond", ["400.css", "500.css", "600.css", "400-italic.css", "500-italic.css"]);
-const kufi = faces("@fontsource-variable/noto-kufi-arabic", ["wght.css"]);
 const plex = faces("@fontsource/ibm-plex-sans-arabic", ["300.css", "400.css", "500.css", "600.css"]);
 const cinzel = faces("@fontsource/cinzel", ["500.css", "600.css"]);
 const fix = (s) => s.replace(/font-family: '([^']+) Variable'/g, "font-family: '$1'");
 fs.writeFileSync(OUT + "fa.css", fix(vazir + cinzel));
 fs.writeFileSync(OUT + "en.css", fix(inter + corm + cinzel));
-fs.writeFileSync(OUT + "ar.css", fix(kufi + plex + cinzel));
-fs.writeFileSync(OUT + "all.css", fix(vazir + corm + kufi + cinzel));
+fs.writeFileSync(OUT + "ar.css", fix(plex + cinzel));
+fs.writeFileSync(OUT + "all.css", fix(vazir + corm + plex + cinzel));
 console.log(fs.readdirSync(OUT).join("\n"));

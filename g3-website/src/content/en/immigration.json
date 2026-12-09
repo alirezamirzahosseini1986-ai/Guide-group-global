@@ -48,5 +48,26 @@
   "future": {
     "title": "A secure future in Hungary",
     "text": "Our team is ready to guide you with specialist methods and deep experience, from the first review to setting up or buying a business and investing. With its strategic position in Europe and strong economic potential, Hungary is a safe route for immigration and a new life. Choose us, and all that remains is to take the step toward a brighter future."
+  },
+  "faq": {
+    "title": "Immigration to Hungary: frequently asked questions",
+    "items": [
+      {
+        "q": "What are the main ways to get residency in Hungary?",
+        "a": "The main routes are registering a company or buying an active business, the Guest Investor Residence (Golden Visa) through a real estate fund, property purchase or donation, and study-based residence. We recommend the right route after reviewing your case."
+      },
+      {
+        "q": "How long does it take to get Hungarian residency?",
+        "a": "It depends on the route and on how complete your documents are. After reviewing your case, we give you a precise timeline for your route."
+      },
+      {
+        "q": "Can my family get residence too?",
+        "a": "On many routes, including the Golden Visa, your spouse and children under 18 can receive residence together with the main applicant."
+      },
+      {
+        "q": "How much does a consultation cost?",
+        "a": "An in-person consultation at our Tehran office is free and a phone consultation there is 500,000 Toman. An in-person or phone consultation with our Budapest office is €100."
+      }
+    ]
   }
 }

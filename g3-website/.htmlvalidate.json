@@ -1,0 +1,1 @@
+{ "extends": ["html-validate:recommended"], "rules": { "no-inline-style": "off", "attribute-boolean-style": "off", "void-style": "off", "no-trailing-whitespace": "off", "attribute-empty-style": "off", "no-redundant-role": "off", "prefer-native-element": "off", "doctype-style": "off", "valid-id": "off", "no-implicit-button-type": "off", "heading-level": "off" } }
