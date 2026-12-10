@@ -40,6 +40,7 @@ for (const file of files) {
     if (titles.has(title)) err(rel, `duplicate title with ${titles.get(title)}`); titles.set(title, rel);
     if (descs.has(desc)) err(rel, `duplicate description with ${descs.get(desc)}`); descs.set(desc, rel);
     if (!/<link rel="canonical" href="https?:\/\//.test(html)) err(rel, "missing absolute canonical");
+    if (!/localhost/.test(html) && /(rel="canonical"|hreflang="[^"]+") href="http:\/\//.test(html)) err(rel, "canonical/hreflang uses http:// instead of https://");
     const hl = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
     const codes = hl.map((h) => h[1]).sort().join(",");
     if (codes !== "ar,en,fa,x-default") err(rel, `hreflang set is "${codes}"`);
