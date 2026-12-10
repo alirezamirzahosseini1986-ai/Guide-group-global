@@ -297,35 +297,60 @@ $$("[data-video]").forEach((wrap) => {
   new IntersectionObserver(([e]) => !e.isIntersecting && !v.paused && v.pause()).observe(wrap);
 });
 
-/* ---------- Consultation form ---------- */
+/* ---------- Consultation form (Web3Forms) ---------- */
 const form = $("[data-form]");
 if (form) {
   const status = $("[data-form-status]", form);
   const btn = $('button[type="submit"]', form);
+
+  // If sending fails, offer WhatsApp with the visitor's answers already typed in,
+  // so a request is never lost.
+  const waLink = (fd) => {
+    const skip = new Set(["access_key", "subject", "from_name", "redirect", "botcheck"]);
+    const lines = [];
+    for (const [k, v] of fd) if (!skip.has(k) && String(v).trim()) lines.push(`${$(`[name="${k}"]`, form)?.closest(".field, fieldset")?.querySelector("label, legend")?.textContent.replace("*", "").trim() || k}: ${v}`);
+    return `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`;
+  };
+
+  if (new URLSearchParams(location.search).has("sent")) {
+    status.textContent = form.dataset.success;
+    status.classList.add("ok");
+  }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
-    if (form._honey?.value) return;
+    let valid = true;
+    try { valid = form.reportValidity(); } catch { /* never block sending on a validation quirk */ }
+    if (!valid) return;
+    if (form.botcheck?.checked) return;
+    const fd = new FormData(form);
+    fd.delete("redirect");
     const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = form.dataset.sending;
     status.textContent = "";
     status.className = "form-status";
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
     try {
-      const data = Object.fromEntries(new FormData(form));
-      const res = await fetch(form.dataset.ajax, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error(res.status);
+      // FormData body without custom headers = a "simple" request: no CORS preflight.
+      const res = await fetch(form.action, { method: "POST", body: fd, signal: ctrl.signal });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(json.message || res.status);
       form.reset();
       status.textContent = form.dataset.success;
       status.classList.add("ok");
     } catch {
-      status.textContent = form.dataset.error;
+      status.textContent = form.dataset.error + " ";
+      const a = document.createElement("a");
+      a.href = waLink(fd);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = form.dataset.waLabel;
+      status.append(a);
       status.classList.add("err");
     } finally {
+      clearTimeout(timer);
       btn.disabled = false;
       btn.textContent = label;
       status.focus();

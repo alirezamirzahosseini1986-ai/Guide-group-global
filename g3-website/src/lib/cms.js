@@ -34,7 +34,7 @@ const LABELS = {
   abbr: "نام کوتاه", name: "نام", form: "فرم", sections: "بخش‌ها", nav: "منو", footer: "فوتر", cta_band: "بنر دعوت به مشاوره",
   not_found: "صفحه ۴۰۴", purposes: "گزینه‌های هدف", offices: "گزینه‌های نوع مشاوره", brand: "برند", logo: "لوگو", contact: "اطلاعات تماس",
   social: "شبکه‌های اجتماعی", company: "اطلاعات شرکت", site_url: "آدرس سایت", founded: "سال تأسیس", default_lang: "زبان پیش‌فرض",
-  email: "ایمیل", whatsapp: "واتس‌اپ (فقط عدد با کد کشور)", map_url: "لینک نقشه گوگل", og_image: "عکس اشتراک‌گذاری (شبکه‌های اجتماعی)",
+  email: "ایمیل", web3forms_key: "کلید Web3Forms (فرم مشاوره)", whatsapp: "واتس‌اپ (فقط عدد با کد کشور)", map_url: "لینک نقشه گوگل", og_image: "عکس اشتراک‌گذاری (شبکه‌های اجتماعی)",
   google_verification: "کد تأیید Google Search Console", bing_verification: "کد تأیید Bing", ga4_id: "شناسه Google Analytics (G-XXXX)",
 };
 

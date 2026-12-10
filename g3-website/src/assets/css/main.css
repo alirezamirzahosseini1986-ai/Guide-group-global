@@ -581,6 +581,7 @@ bdi { unicode-bidi: isolate; }
 .form-status { min-height: 1.5em; font-size: 0.95rem; }
 .form-status.ok { color: #7fd6b3; }
 .form-status.err { color: #f09a8a; }
+.form-status a { color: var(--gold-3); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .hp { position: absolute !important; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .contact-cards { display: grid; gap: 14px; position: sticky; inset-block-start: calc(var(--header-h) + 20px); }
