@@ -28,7 +28,7 @@ permalink: "/{{ lang.code }}/privacy/"
         <div><dt>{{ ui.footer.office_label }}</dt><dd><bdi dir="ltr">{{ site.company.registered_office }}</bdi></dd></div>
         <div><dt>{{ ui.footer.reg_label }}</dt><dd><bdi dir="ltr">{{ site.company.registration_number }}</bdi></dd></div>
         <div><dt>{{ ui.footer.tax_label }}</dt><dd><bdi dir="ltr">{{ site.company.tax_number }}</bdi></dd></div>
-        <div><dt>{{ ui.email }}</dt><dd><a href="mailto:{{ site.contact.email }}"><bdi dir="ltr">{{ site.contact.email }}</bdi></a></dd></div>
+        {%- if site.contact.email %}<div><dt>{{ ui.email }}</dt><dd><a href="mailto:{{ site.contact.email }}"><bdi dir="ltr">{{ site.contact.email }}</bdi></a></dd></div>{% endif %}
         <div><dt>{{ ui.call }}</dt><dd><a href="tel:{{ site.contact.phone_1 }}"><bdi dir="ltr">{{ site.contact.phone_1_display | nbsp }}</bdi></a></dd></div>
       </dl>
     </div>

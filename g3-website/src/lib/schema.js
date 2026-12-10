@@ -23,7 +23,7 @@ export function buildSchema({ pageKey, lang, i18n, site }) {
       url: `${base}/`,
       logo: site.brand.logo || `${base}/assets/img/logo.png`,
       image: site.seo.og_image,
-      email: c.email,
+      ...(c.email && { email: c.email }),
       telephone: c.phone_1,
       foundingDate: site.founded,
       priceRange: "€€",

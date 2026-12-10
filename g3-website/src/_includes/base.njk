@@ -102,7 +102,7 @@
       <div class="menu-aside">
         <p class="eyebrow">{{ ui.footer.contact_title }}</p>
         <a href="tel:{{ site.contact.phone_1 }}"><bdi dir="ltr">{{ site.contact.phone_1_display | nbsp }}</bdi></a>
-        <a href="mailto:{{ site.contact.email }}"><bdi dir="ltr">{{ site.contact.email }}</bdi></a>
+        {%- if site.contact.email %}<a href="mailto:{{ site.contact.email }}"><bdi dir="ltr">{{ site.contact.email }}</bdi></a>{% endif %}
         <ul class="lang-switch lang-switch-lg" aria-label="{{ ui.lang_switch }}">
           {%- for l in langs %}
           <li><a href="{{ pageKey | localUrl(l.code) }}" hreflang="{{ l.code }}" lang="{{ l.code }}" data-lang-link="{{ l.code }}"{% if l.code == L %} aria-current="true"{% endif %}>{{ l.name }}</a></li>
@@ -137,7 +137,7 @@
           <a href="{{ site.contact.map_url }}" rel="noopener" target="_blank">{% include "partials/address.njk" %}</a>
           <a href="tel:{{ site.contact.phone_1 }}"><bdi dir="ltr">{{ site.contact.phone_1_display | nbsp }}</bdi></a>
           <a href="tel:{{ site.contact.phone_2 }}"><bdi dir="ltr">{{ site.contact.phone_2_display | nbsp }}</bdi></a>
-          <a href="mailto:{{ site.contact.email }}"><bdi dir="ltr">{{ site.contact.email }}</bdi></a>
+          {%- if site.contact.email %}<a href="mailto:{{ site.contact.email }}"><bdi dir="ltr">{{ site.contact.email }}</bdi></a>{% endif %}
           <a href="https://wa.me/{{ site.contact.whatsapp }}" rel="noopener" target="_blank">{{ ui.whatsapp }}</a>
         </address>
       </div>
