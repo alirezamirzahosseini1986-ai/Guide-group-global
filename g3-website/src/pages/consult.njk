@@ -43,7 +43,7 @@ permalink: "/{{ lang.code }}/consultation/"
       <div class="field-row">
         <div class="field">
           <label for="f-phone">{{ f.phone }} <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" inputmode="tel" required pattern="[+0-9()\s\-]{7,}">
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" inputmode="tel" required pattern="[0-9 +\-\(\)]{7,}">
         </div>
         <div class="field">
           <label for="f-loc">{{ f.location }} <span class="req" aria-hidden="true">*</span></label>

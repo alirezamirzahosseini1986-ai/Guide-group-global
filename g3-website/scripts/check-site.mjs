@@ -58,6 +58,10 @@ for (const file of files) {
   const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
   if (dup.length) err(rel, `duplicate ids: ${[...new Set(dup)].join(", ")}`);
   for (const [, href] of html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)) if (!exists(href)) err(rel, `broken internal link: ${href}`);
+  for (const [, pat] of html.matchAll(/\spattern="([^"]+)"/g)) {
+    const src = pat.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+    try { new RegExp(`^(?:${src})$`, "v"); } catch (e) { err(rel, `invalid form pattern (browsers refuse to submit): ${src}`); }
+  }
   if (/googleapis|fonts\.gstatic/.test(html)) err(rel, "loads Google Fonts (GDPR) — fonts must be self-hosted");
   // Latin drop-cap or letter-spacing must not touch Persian/Arabic text
 }
