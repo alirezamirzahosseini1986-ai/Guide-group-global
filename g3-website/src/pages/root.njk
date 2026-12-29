@@ -20,6 +20,10 @@ eleventyExcludeFromCollections: true
   <meta property="og:url" content="{{ '/' | abs }}">
   <meta property="og:image" content="{{ site.seo.og_image | img(1200, 630) }}">
   <meta name="twitter:card" content="summary_large_image">
+  {%- if site.seo.google_verification %}
+  <meta name="google-site-verification" content="{{ site.seo.google_verification }}">{% endif %}
+  {%- if site.seo.bing_verification %}
+  <meta name="msvalidate.01" content="{{ site.seo.bing_verification }}">{% endif %}
   <meta name="theme-color" content="#070b14">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
