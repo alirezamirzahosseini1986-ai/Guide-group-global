@@ -1,7 +1,7 @@
 // Builds the JSON-LD structured data (schema.org) graph for every page.
 import routes from "../_data/routes.js";
 
-const SERVICE_PAGES = { immigration: true, study: true, golden: true };
+const SERVICE_PAGES = { immigration: true, company: true, study: true, golden: true };
 
 export function buildSchema({ pageKey, lang, i18n, site }) {
   const L = lang.code;

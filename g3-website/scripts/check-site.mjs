@@ -2,6 +2,7 @@
 // Usage: npm run build && npm run check
 import fs from "node:fs";
 import path from "node:path";
+import routes from "../src/_data/routes.js";
 
 const OUT = "_site";
 const PREFIX = (process.env.PATH_PREFIX || "").replace(/\/$/, "");
@@ -69,7 +70,8 @@ for (const f of ["sitemap.xml", "robots.txt", "404.html", "site.webmanifest", "a
   if (!fs.existsSync(path.join(OUT, f))) err(f, "missing file");
 const sm = fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
 const locs = (sm.match(/<loc>/g) || []).length;
-if (locs !== 21) err("sitemap.xml", `${locs} URLs, expected 21 (7 pages × 3 languages)`);
+const expected = Object.keys(routes).length * 3;
+if (locs !== expected) err("sitemap.xml", `${locs} URLs, expected ${expected} (${Object.keys(routes).length} pages × 3 languages)`);
 try { JSON.parse(fs.readFileSync(path.join(OUT, "admin/config.yml"), "utf8")); } catch { err("admin/config.yml", "invalid"); }
 
 console.log(`\nChecked ${pages} pages: ${errors} error(s), ${warnings} warning(s).`);

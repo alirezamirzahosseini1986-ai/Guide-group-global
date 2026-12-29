@@ -346,6 +346,8 @@ bdi { unicode-bidi: isolate; }
 .spot-cta { grid-area: cta; justify-self: start; }
 .spec { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; padding-block: 16px; border-block-end: 1px solid var(--line); }
 .spec dt { color: var(--muted); font-size: 0.92rem; }
+.legal-wrap { padding-block-end: clamp(60px, 8vw, 110px); }
+.specs-table { border-block-start: 1px solid var(--line); }
 .spec dd { color: var(--ink); }
 
 .rp-scene { position: relative; perspective: 1400px; padding-block: 40px 70px; }

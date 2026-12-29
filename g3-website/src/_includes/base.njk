@@ -1,7 +1,7 @@
 {%- set L = lang.code -%}
 {%- set d = i18n[L][pageKey] -%}
 {%- set ui = i18n[L].ui -%}
-{%- set navKeys = ["home", "immigration", "study", "golden", "about"] -%}
+{%- set navKeys = ["home", "immigration", "company", "study", "golden", "about"] -%}
 {%- set ogImg = (ogImage or site.seo.og_image) | img(1200, 630) -%}
 <!doctype html>
 <html lang="{{ L }}" dir="{{ lang.dir }}" class="no-js"{% if site.seo.ga4_id %} data-ga="{{ site.seo.ga4_id }}"{% endif %}>

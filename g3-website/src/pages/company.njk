@@ -1,0 +1,83 @@
+---
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+pageKey: company
+layout: base.njk
+permalink: "/{{ lang.code }}/company-formation/"
+---
+{%- import "macros.njk" as m -%}
+{%- set L = lang.code -%}
+{%- set d = i18n[L].company -%}
+{%- set ui = i18n[L].ui -%}
+
+{{ m.pageHero(d.hero, ui, L, "company", 1.6) }}
+
+<section class="section values" aria-labelledby="why-title">
+  <div class="container">
+    {{ m.sectionHead(d.why.kicker, d.why.title, "", "why-title") }}
+    <ol class="values-grid">
+      {%- for v in d.why.items %}
+      <li class="value" data-reveal="{{ loop.index0 }}">
+        <span class="value-n" aria-hidden="true">{{ loop.index | pad2(L) }}</span>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="facts-title">
+  <div class="container narrow">
+    {{ m.sectionHead(d.facts.kicker, d.facts.title, "", "facts-title") }}
+    <dl class="specs specs-table">
+      {%- for s in d.facts.items %}
+      <div class="spec" data-reveal="{{ loop.index0 }}"><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="steps-title">
+  <div class="container">
+    {{ m.sectionHead("", d.steps.title, "", "steps-title") }}
+    <ol class="timeline">
+      {%- for s in d.steps.items %}
+      <li class="tl-step" data-reveal="{{ loop.index0 }}">
+        <span class="tl-n" aria-hidden="true">{{ loop.index | pad2(L) }}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="res-title">
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow" data-reveal>{{ d.residence.kicker }}</p>
+      <h2 class="display-lg sticky-title" id="res-title" data-reveal="1">{{ d.residence.title }}</h2>
+    </div>
+    <div class="prose">
+      <p class="body-lg" data-reveal>{{ d.residence.text }}</p>
+      <ul class="facts">
+        {%- for t in d.residence.items %}
+        <li data-reveal="{{ loop.index }}"><span class="fact-q" aria-hidden="true">✓</span><p>{{ t }}</p></li>
+        {%- endfor %}
+      </ul>
+      <p class="body-lg gold-text" data-reveal>{{ d.residence.note }}</p>
+      <p data-reveal><a class="link-arrow" href="{{ 'golden' | localUrl(L) }}">{{ d.residence.cta }} <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+{{ m.faqBlock(d.faq, "co-faq") }}
+
+<div class="container narrow legal-wrap">
+  <p class="legal-note"><strong>{{ d.updated }}</strong> — {{ ui.disclaimer }}</p>
+</div>
+
+{{ m.ctaBand(ui, L, site) }}

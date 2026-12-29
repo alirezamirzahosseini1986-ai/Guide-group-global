@@ -1,0 +1,73 @@
+{
+  "seo": {
+    "title": "Company Formation & Market Entry in Hungary (Kft) | G3",
+    "description": "Set up a Hungarian Kft: 100% foreign ownership, HUF 3 million capital, 9% corporate tax and EU market access. Step-by-step formation and business residence support."
+  },
+  "hero": {
+    "kicker": "Company formation",
+    "title": "Company formation and market entry in Hungary",
+    "text": "A Hungarian limited company (Kft) gives you a base inside the European Union: full access to the single market, one of the lowest corporate tax rates in the EU, and 100% foreign ownership. We guide you from the first decision to a registered, working company.",
+    "image": "",
+    "image_alt": ""
+  },
+  "why": {
+    "kicker": "Why Hungary",
+    "title": "Why companies choose Hungary to enter the EU",
+    "items": [
+      { "title": "9% corporate tax", "text": "Hungary's flat corporate income tax rate of 9% is one of the lowest in the European Union." },
+      { "title": "100% foreign ownership", "text": "A Kft can be fully owned by a foreign person or company, and no local resident director is required." },
+      { "title": "EU single market", "text": "A Hungarian company is an EU company, with access to the European single market and the EU VAT system." },
+      { "title": "Fast electronic registration", "text": "Registration is filed electronically with the Court of Registration through a Hungarian lawyer." }
+    ]
+  },
+  "facts": {
+    "kicker": "Key facts",
+    "title": "The Hungarian Kft at a glance",
+    "items": [
+      { "label": "Legal form", "value": "Kft (korlátolt felelősségű társaság), a private limited liability company" },
+      { "label": "Minimum share capital", "value": "HUF 3,000,000; it does not need to be deposited in a bank account before incorporation" },
+      { "label": "Owners and directors", "value": "One or more owners, private persons or companies; foreigners allowed, no resident director required" },
+      { "label": "Registration", "value": "Documents drafted, countersigned and filed electronically by a Hungarian lawyer" },
+      { "label": "Typical timeline", "value": "Around 1–2 weeks for a simplified electronic registration with complete documents" },
+      { "label": "Registered office", "value": "Required in Hungary; a registered office service provider can be used" },
+      { "label": "Corporate income tax", "value": "9% flat rate" },
+      { "label": "VAT and local business tax", "value": "Standard VAT 27%; local business tax of up to 2%, set by the municipality" }
+    ]
+  },
+  "steps": {
+    "title": "From decision to a working company",
+    "items": [
+      { "title": "Free first review", "text": "We review your business idea, ownership plans and goals, and confirm whether a Kft is the right form." },
+      { "title": "Name and structure", "text": "We check the company name, define owners, managing director, activities and share capital." },
+      { "title": "Founding documents", "text": "A Hungarian lawyer drafts the deed of foundation and signatures are arranged, also from abroad." },
+      { "title": "Electronic registration", "text": "The lawyer files everything electronically with the Court of Registration and follows it until the company is registered." },
+      { "title": "Tax number and bank account", "text": "We help with the tax number, the corporate bank account and the registered office." },
+      { "title": "Accounting and residence", "text": "We connect you with accounting and, where you qualify, prepare your business residence permit application." }
+    ]
+  },
+  "residence": {
+    "kicker": "Business residence",
+    "title": "Can a company bring residence in Hungary?",
+    "text": "For non-EU nationals, running a Hungarian company can be the basis of a residence permit for guest self-employment. It is a real option, but it has clear conditions, and we check them with you before you invest:",
+    "items": [
+      "As chief executive, you must show either that the company has legally employed at least five Hungarian or EU workers full-time for six consecutive months, or that your residence is essential to the business and your business plan shows it can support itself.",
+      "The first permit is issued for up to 1 year and can be extended, for a total of up to 3 years from first issue.",
+      "Family members generally cannot receive a family reunification permit during the first year.",
+      "The company must have no tax or contribution debts, and you need proof of income, accommodation and health insurance."
+    ],
+    "note": "If you are looking for long-term residence for the whole family without these conditions, the Guest Investor Residence (Golden Visa) may be the better route.",
+    "cta": "Compare with the Golden Visa"
+  },
+  "faq": {
+    "title": "Company formation in Hungary: frequently asked questions",
+    "items": [
+      { "q": "Can a foreigner own 100% of a company in Hungary?", "a": "Yes. A Hungarian Kft can be fully owned by foreign private persons or companies, and no Hungarian resident director is required." },
+      { "q": "How much capital do I need to open a Kft?", "a": "The minimum share capital of a Kft is HUF 3,000,000. It does not have to be deposited in a bank account before incorporation." },
+      { "q": "How long does company registration take?", "a": "With complete documents, a simplified electronic registration usually takes around one to two weeks. We give you a precise timeline after reviewing your case." },
+      { "q": "Do I have to travel to Hungary to register the company?", "a": "Not necessarily. The lawyer files the registration electronically, and signatures can often be arranged from abroad. We tell you exactly what is needed in your case." },
+      { "q": "Does opening a company give me Hungarian residency?", "a": "Not automatically. A company can be the basis of a residence permit for guest self-employment, which has conditions on employees or a credible business plan, a first validity of up to 1 year and limits on family reunification in the first year." },
+      { "q": "What taxes does a Hungarian company pay?", "a": "The main taxes are the 9% corporate income tax, VAT at a standard rate of 27%, and a local business tax of up to 2% set by the municipality." }
+    ]
+  },
+  "updated": "Last reviewed: December 2026"
+}

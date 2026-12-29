@@ -2,6 +2,7 @@
 export default {
   home: "",
   immigration: "immigration/",
+  company: "company-formation/",
   study: "study-in-hungary/",
   golden: "golden-visa/",
   about: "about/",
